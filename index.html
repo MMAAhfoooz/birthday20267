@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>عيد ميلاد سعيد</title>
+
+<style>
+body{
+  margin:0;
+  font-family: Arial;
+  background:black;
+  color:white;
+  overflow-x:hidden;
+}
+
+/* INTRO CINEMA */
+.intro{
+  position:fixed;
+  inset:0;
+  background:black;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:99999;
+  animation: fadeOut 3s ease forwards;
+  animation-delay:3s;
+}
+
+.intro h1{
+  font-size:42px;
+  background:linear-gradient(90deg,pink,purple);
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+@keyframes fadeOut{
+  to{opacity:0; visibility:hidden;}
+}
+
+/* الخلفية */
+.glow{
+  position:fixed;
+  width:600px;
+  height:600px;
+  border-radius:50%;
+  filter:blur(140px);
+  opacity:0.4;
+  animation:move 6s infinite alternate;
+  z-index:-1;
+}
+.g1{background:pink; top:-200px; left:-200px;}
+.g2{background:purple; bottom:-200px; right:-200px;}
+
+@keyframes move{
+  from{transform:scale(1);}
+  to{transform:scale(1.3);}
+}
+
+/* الهيرو */
+.hero{
+  height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+
+h1{
+  font-size:60px;
+  background:linear-gradient(90deg,pink,purple);
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+#typing{
+  margin-top:20px;
+  font-size:22px;
+  opacity:0.8;
+}
+
+/* أقسام */
+section{
+  padding:80px 20px;
+  max-width:900px;
+  margin:auto;
+}
+
+.card{
+  background:rgba(255,255,255,0.05);
+  padding:20px;
+  border-radius:20px;
+  border:1px solid rgba(255,255,255,0.1);
+  margin-top:20px;
+}
+
+/* الصور */
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:15px;
+}
+
+.gallery img{
+  width:100%;
+  height:220px;
+  object-fit:contain;
+  background:rgba(255,255,255,0.03);
+  border-radius:15px;
+  padding:6px;
+  transition:0.3s;
+}
+
+.gallery img:hover{
+  transform:scale(1.05);
+}
+
+/* الأزرار */
+button{
+  padding:12px 22px;
+  border:none;
+  border-radius:14px;
+  background:linear-gradient(90deg,pink,purple);
+  color:white;
+  cursor:pointer;
+  margin-top:20px;
+  font-weight:bold;
+  transition:0.3s;
+  box-shadow:0 0 15px rgba(255,105,180,0.3);
+}
+
+button:hover{
+  transform:scale(1.05);
+}
+
+/* مودال (تم إصلاح الفراغات) */
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.85);
+  display:none;
+  justify-content:center;
+  align-items:center;
+  z-index:9999;
+}
+
+.modal-content{
+  background:linear-gradient(145deg,#111,#1a1a1a);
+  padding:35px;
+  border-radius:25px;
+  text-align:center;
+  border:1px solid rgba(255,255,255,0.1);
+  max-width:500px;
+}
+
+/* قلوب */
+.heart{
+  position:fixed;
+  color:pink;
+  animation:float 5s linear infinite;
+}
+
+@keyframes float{
+  from{transform:translateY(100vh); opacity:1;}
+  to{transform:translateY(-10vh); opacity:0;}
+}
+
+footer{
+  text-align:center;
+  padding:40px;
+  opacity:0.5;
+}
+</style>
+</head>
+
+<body>
+
+<div class="intro">
+  <h1>Loading Birthday Experience...</h1>
+</div>
+
+<div class="glow g1"></div>
+<div class="glow g2"></div>
+
+<!-- AUDIO -->
+<audio id="music" loop>
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="voice">
+  <source src="voice.mp3" type="audio/mpeg">
+</audio>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>❤️Happy Birthday Abdllah</h1>
+  <div id="typing"></div>
+</div>
+
+<section>
+  <h2>رسالة صوتية</h2>
+  <button onclick="playVoice()">🎤 تشغيل الرسالة الصوتية</button>
+</section>
+
+<section>
+  <h2>رسالة</h2>
+  <div class="card">
+    ❤️لو انك بتتمنيك كثير علي بس راح اضل احبك
+  </div>
+</section>
+
+<section>
+  <h2>الذكريات</h2>
+  <div class="gallery">
+    <img src="photo1.jpg">
+    <img src="photo2.jpg">
+    <img src="photo3.jpg">
+  </div>
+</section>
+
+<section>
+  <h2>رسالة سرية</h2>
+  <button onclick="openModal()">🔒 افتح الرسالة</button>
+</section>
+
+
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <h2>❤️</h2>
+    <p>
+      مهما تغيرت الحياة… أنت من أغلى الناس على قلبي ❤️<br>
+      كل عام وأنت بخير ❤️
+    </p>
+    <button onclick="closeModal()">إغلاق</button>
+  </div>
+</div>
+
+<footer>
+  ❤️ صنع بكل حب لحضرتك
+</footer>
+
+<script>
+
+/* typing */
+const text = "❤️هذا الموقع صُنع خصيصًا لك";
+let i = 0;
+
+function type(){
+  if(i < text.length){
+    document.getElementById("typing").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(type,80);
+  }
+}
+type();
+
+/* الصوت */
+const music = document.getElementById("music");
+const voice = document.getElementById("voice");
+
+let voicePlaying = false;
+
+/* تشغيل الموسيقى (محاولة تلقائية) */
+window.addEventListener("load", () => {
+  music.volume = 0.5;
+  music.play().catch(()=>{});
+});
+
+/* تشغيل الرسالة الصوتية */
+function playVoice(){
+
+  voicePlaying = true;
+
+  music.pause();
+
+  voice.currentTime = 0;
+  voice.play();
+
+  voice.onended = () => {
+    voicePlaying = false;
+    music.play().catch(()=>{});
+  };
+}
+
+/* modal */
+function openModal(){
+  document.getElementById("modal").style.display="flex";
+}
+function closeModal(){
+  document.getElementById("modal").style.display="none";
+}
+
+/* hearts */
+function createHeart(){
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML="❤️";
+  heart.style.left = Math.random()*100+"vw";
+  heart.style.fontSize = Math.random()*20+10+"px";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),5000);
+}
+setInterval(createHeart,300);
+
+</script>
+
+</body>
+</html>
